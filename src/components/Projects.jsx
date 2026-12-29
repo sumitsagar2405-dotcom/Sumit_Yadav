@@ -3,7 +3,7 @@ import { portfolioData } from '../data/portfolioData';
 
 export default function Projects() {
   const { projects } = portfolioData;
-  const featuredProject = projects.items.find((p) => p.featured);
+  const featuredProjects = projects.items.filter((p) => p.featured);
   const secondaryProjects = projects.items.filter((p) => !p.featured);
 
   return (
@@ -24,9 +24,12 @@ export default function Projects() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* Featured / Largest Card: Contract Analyzer */}
-          {featuredProject && (
-            <article className="border border-[#D7141A]/50 bg-[#17171B] p-7 sm:p-10 lg:col-span-2">
+          {/* Featured / Full-Width Cards: Contract Analyzer & AI Receptionist */}
+          {featuredProjects.map((featuredProject) => (
+            <article
+              key={featuredProject.id}
+              className="border border-[#D7141A]/50 bg-[#17171B] p-7 sm:p-10 lg:col-span-2"
+            >
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-3">
                   <h3 className="font-display text-3xl tracking-wide text-[#F4F1EC] uppercase sm:text-4xl">
@@ -38,35 +41,35 @@ export default function Projects() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                {featuredProject.websiteUrl && (
-                  <a
-                    href={featuredProject.websiteUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="project-action-tag project-action-website"
-                  >
-                    View website
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                )}
-                {featuredProject.codeLabel &&
-                  (featuredProject.codeUrl ? (
+                  {featuredProject.websiteUrl && (
                     <a
-                      href={featuredProject.codeUrl}
+                      href={featuredProject.websiteUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="project-action-tag project-action-github"
+                      className="project-action-tag project-action-website"
                     >
-                      <Code2 className="h-4 w-4" aria-hidden="true" />
-                      {featuredProject.codeLabel}
+                      View website
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
-                  ) : (
-                    <span className="inline-flex items-center gap-2 border border-[#F4F1EC]/15 bg-[#0B0B0D] px-4 py-2 font-mono text-xs text-[#A8A5A0]">
-                      <Code2 className="h-4 w-4" aria-hidden="true" />
-                      {featuredProject.codeLabel}
-                    </span>
-                  ))}
+                  )}
+                  {featuredProject.codeLabel &&
+                    (featuredProject.codeUrl ? (
+                      <a
+                        href={featuredProject.codeUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-action-tag project-action-github"
+                      >
+                        <Code2 className="h-4 w-4" aria-hidden="true" />
+                        {featuredProject.codeLabel}
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <span className="inline-flex items-center gap-2 border border-[#F4F1EC]/15 bg-[#0B0B0D] px-4 py-2 font-mono text-xs text-[#A8A5A0]">
+                        <Code2 className="h-4 w-4" aria-hidden="true" />
+                        {featuredProject.codeLabel}
+                      </span>
+                    ))}
                 </div>
               </div>
 
@@ -82,7 +85,8 @@ export default function Projects() {
                   {featuredProject.tech.map((item, index) => (
                     <li
                       key={item}
-                      className="project-tech-tag px-4 py-2 font-mono text-sm font-semibold" style={{ '--tag-index': index }}
+                      className="project-tech-tag px-4 py-2 font-mono text-sm font-semibold"
+                      style={{ '--tag-index': index }}
                     >
                       {item}
                     </li>
@@ -96,7 +100,7 @@ export default function Projects() {
                 </p>
               )}
             </article>
-          )}
+          ))}
 
           {/* Secondary Cards: AI Receptionist, Ceremony Look & Gym Buddy */}
           {secondaryProjects.map((project) => (

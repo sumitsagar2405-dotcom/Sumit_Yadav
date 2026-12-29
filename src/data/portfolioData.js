@@ -117,7 +117,7 @@ export const portfolioData = {
         id: 'ai-receptionist',
         title: 'AI Receptionist',
         badge: 'Built',
-        featured: false,
+        featured: true,
         description:
           'An AI receptionist agent for hospitals that books and cancels appointments and checks doctor availability for a specific date and time, sharing one backend across a Vapi voice agent and the hospital booking website.',
         tech: [
