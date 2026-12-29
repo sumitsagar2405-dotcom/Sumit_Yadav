@@ -114,6 +114,25 @@ export const portfolioData = {
         note: 'Not a substitute for legal advice.',
       },
       {
+        id: 'ai-receptionist',
+        title: 'AI Receptionist',
+        badge: 'Built',
+        featured: false,
+        description:
+          'An AI receptionist agent for hospitals that books and cancels appointments and checks doctor availability for a specific date and time, sharing one backend across a Vapi voice agent and the hospital booking website.',
+        tech: [
+          'Vapi Voice Agent',
+          'AI Agent',
+          'Shared Backend',
+          'Hospital Booking Web',
+        ],
+        codeLabel: 'Project repository',
+        websiteUrl: 'https://ai-hospital-receptionist-58p3xq1t9.vercel.app/',
+        codeUrl:
+          'https://github.com/sumitsagar2405-dotcom/ai_hospital_receptionist',
+        note: '',
+      },
+      {
         id: 'ceremony-look',
         title: 'Ceremony Look',
         badge: 'Idea',
