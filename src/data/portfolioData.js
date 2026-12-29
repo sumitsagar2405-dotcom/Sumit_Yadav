@@ -127,7 +127,7 @@ export const portfolioData = {
           'Hospital Booking Web',
         ],
         codeLabel: 'Project repository',
-        websiteUrl: 'https://ai-hospital-receptionist-58p3xq1t9.vercel.app/',
+        websiteUrl: 'https://ai-hospital-receptionist-zeta.vercel.app/',
         codeUrl:
           'https://github.com/sumitsagar2405-dotcom/ai_hospital_receptionist',
         note: '',
